@@ -1,0 +1,29 @@
+{
+ "id": "com.example.dotto",
+ "name": "Dotto",
+ "version": "0.1",
+ "description": "Notification badges as colored dots.",
+ "prefs": [
+  {
+   "key": "size",
+   "title": "Dot size",
+   "kind": "slider",
+   "default": 12,
+   "min": 6,
+   "max": 26,
+   "step": 1
+  },
+  {
+   "key": "color",
+   "title": "Color",
+   "kind": "choice",
+   "default": "Red",
+   "options": [
+    "Red",
+    "Blue",
+    "Green"
+   ]
+  }
+ ],
+ "script": "const TAG = 53367;\nlet on = true;\n\nfunction apply(badge) {\n  let dot = badge.viewWithTag_(TAG);\n  for (const v of badge.subviews()) if (v.tag() !== TAG) v.setHidden_(on);\n  if (!on) { if (dot) dot.removeFromSuperview(); return; }\n  if (!dot) {\n    dot = cls(\"UIView\").alloc().initWithFrame_([0, 0, 1, 1]);\n    dot.setTag_(TAG);\n    badge.addSubview_(dot);\n  }\n  const s = Number(pref(\"size\"));\n  const [, , w, h] = badge.bounds();\n  dot.setFrame_([(w - s) / 2, (h - s) / 2, s, s]);\n  dot.layer().setCornerRadius_(s / 2);\n  dot.setBackgroundColor_(cls(\"UIColor\").call(\"system\" + pref(\"color\") + \"Color\"));\n}\n\nconst refresh = () => views(\"SBIconBadgeView\").forEach(apply);\n\nhook(\"SBIconBadgeView\", \"configureForIcon:infoProvider:\", (self, orig) => { orig(); apply(self); });\nhook(\"SBIconBadgeView\", \"layoutSubviews\", (self, orig) => { orig(); apply(self); });\nonPrefs(refresh);\nonSwitch(state => { on = state; refresh(); });\nrefresh();\n"
+}

@@ -1,0 +1,16 @@
+{
+ "name": "My Source",
+ "description": "What this source offers.",
+ "packages": [
+  {
+   "id": "com.example.dotto",
+   "name": "Dotto",
+   "version": "0.1",
+   "description": "Notification badges as colored dots.",
+   "file": "packages/com.example.dotto-0.1.json",
+   "sha256": "7a7193f174f62f464e98388ffdd1a1d1c55eb031074b9d04681f3ef3c78c3fcb",
+   "icon": "icons/com.example.dotto.png"
+  }
+ ],
+ "icon": "icon.png"
+}
